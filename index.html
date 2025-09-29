@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شحن رصيد فودافون</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e60000;
+            --secondary-color: #ff3333;
+            --accent-color: #ff6666;
+            --dark-color: #333;
+            --light-color: #f9f9f9;
+            --success-color: #4CAF50;
+            --error-color: #E53935;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .card-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .card-header .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 15px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.1);
+        }
+        
+        .payment-details {
+            background-color: #FFEBEE;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .payment-details p {
+            margin: 0;
+            font-size: 15px;
+            color: #5D4037;
+            line-height: 1.7;
+        }
+        
+        .payment-details strong {
+            color: var(--primary-color);
+        }
+        
+        .file-upload-container {
+            margin-top: 10px;
+        }
+        
+        .file-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background-color: #f9f9f9;
+            border: 2px dashed #ccc;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            height: 150px;
+        }
+        
+        .file-upload-label:hover {
+            background-color: #f0f0f0;
+            border-color: var(--primary-color);
+        }
+        
+        .file-upload-label i {
+            font-size: 30px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .file-upload-label span {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .file-name {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+        
+        #previewImage {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+            display: none;
+            border: 1px solid #eee;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(230, 0, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(230, 0, 0, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(0);
+            animation: slideUp 0.4s;
+        }
+        
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 40px;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .modal-message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .modal-order-id {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #FFEBEE;
+            border-radius: var(--border-radius);
+        }
+        
+        .modal-footer {
+            margin-top: 20px;
+        }
+        
+        .copy-section {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .copy-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .copy-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .copy-label {
+            flex: 1;
+            font-weight: 600;
+            text-align: right;
+            padding-left: 10px;
+        }
+        
+        .copy-value {
+            flex: 2;
+            background-color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            direction: ltr;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .copy-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-right: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #cc0000;
+        }
+        
+        .copy-btn i {
+            margin-left: 5px;
+        }
+        
+        .preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .preview-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            max-width: 400px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.4s;
+        }
+        
+        .preview-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .preview-item {
+            margin-bottom: 15px;
+        }
+        
+        .preview-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .preview-value {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+            word-break: break-all;
+        }
+        
+        .preview-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .preview-buttons button {
+            flex: 1;
+        }
+        
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @media (max-width: 480px) {
+            .card-body {
+                padding: 20px;
+            }
+            
+            .form-control {
+                padding: 12px;
+            }
+            
+            .btn {
+                padding: 12px;
+            }
+            
+            .preview-content {
+                padding: 15px;
+            }
+            
+            .preview-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h1>شحن رصيد فودافون جملة</h1>
+            </div>
+            
+            <div class="card-body">
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">الاسم </label>
+                        <input type="text" id="name" class="form-control" placeholder="أدخل اسمك " required>
+                        <div class="error-message" id="nameError">يرجى إدخال الاسم</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">رقم الهاتف للتواصل عند اللزوم</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="أدخل رقم الهاتف" required>
+                        <div class="error-message" id="phoneError">يرجى إدخال رقم هاتف صحيح (11 رقم)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="accountNumber" class="form-label">رقم الهاتف المراد شحنة</label>
+                        <input type="text" id="accountNumber" class="form-control" placeholder="أدخل رقم الهاتف المتقبل للرصيد" required>
+                        <div class="error-message" id="accountError">يرجى إدخال رقم الهاتف</div>
+                    </div>
+                    
+                    <div class="form-group" id="customAmountGroup">
+                        <label for="customAmount" class="form-label">المبلغ المطلوب شحنه (من 10 إلى 1000 جنيه)</label>
+                        <input type="number" id="customAmount" class="form-control" placeholder="أدخل المبلغ المطلوب شحنه" min="10" max="1000" required>
+                        <div class="error-message" id="customAmountError">يرجى إدخال مبلغ بين 10 و1000 جنيه</div>
+                        <div class="payment-details" id="customAmountNote" style="margin-top: 10px;">
+                            <p id="customAmountCalculation">سيتم حساب المبلغ المطلوب بناء على المبلغ المدخل</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="paymentMethod" class="form-label">طريقة الدفع</label>
+                        <select id="paymentMethod" class="form-control" required>
+                            <option value="">اختر طريقة الدفع</option>
+                            <option value="فودافون كاش">فودافون كاش</option>
+                            <option value="إنستا باي">إنستا باي</option>
+                        </select>
+                        <div class="error-message" id="paymentError">يرجى اختيار طريقة الدفع</div>
+                    </div>
+                    
+                    <div class="payment-details" id="paymentDetails" style="display: none;">
+                        <p id="paymentInstructions"></p>
+                        
+                        <div class="copy-section">
+                            <div class="copy-row">
+                                <div class="copy-label">طريقة الدفع:</div>
+                                <div class="copy-value" id="copyMethod"></div>
+                            </div>
+                            <div class="copy-row">
+                                <div class="copy-label">رقم المحفظة:</div>
+                                <div class="copy-value" id="copyNumber"></div>
+                                <button type="button" class="copy-btn" onclick="copyToClipboard(event, 'copyNumber')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">إثبات عملية الدفع</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="paymentProof" accept="image/*" style="display: none;" required>
+                            <label for="paymentProof" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>اضغط لرفع صورة إثبات الدفع</span>
+                            </label>
+                            <div class="file-name" id="fileName">لم يتم اختيار ملف</div>
+                            <img id="previewImage" alt="معاينة الصورة">
+                            <div class="error-message" id="fileError">يرجى إرفاق صورة إثبات الدفع</div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" id="submitButton">
+                        <i class="fas fa-paper-plane"></i> إرسال الطلب
+                    </button>
+                    <div class="spinner" id="loadingSpinner"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="preview-modal" id="previewModal">
+        <div class="preview-content">
+            <div class="preview-title">تأكيد بيانات الطلب</div>
+            
+            <div class="preview-item">
+                <div class="preview-label">الاسم:</div>
+                <div class="preview-value" id="previewName"></div>
+            </div>
+            
+            <div class="preview-item">
+                <div class="preview-label">رقم الهاتف للتواصل:</div>
+                <div class="preview-value" id="previewPhone"></div>
+            </div>
+            
+            <div class="preview-item">
+                <div class="preview-label">رقم الهاتف المراد شحنه:</div>
+                <div class="preview-value" id="previewAccount"></div>
+            </div>
+            
+            <div class="preview-item">
+                <div class="preview-label">المبلغ المطلوب:</div>
+                <div class="preview-value" id="previewAmount"></div>
+            </div>
+            
+            <div class="preview-item">
+                <div class="preview-label">طريقة الدفع:</div>
+                <div class="preview-value" id="previewMethod"></div>
+            </div>
+            
+            <div class="preview-item">
+                <div class="preview-label">إثبات الدفع:</div>
+                <div class="preview-value" id="previewFile"></div>
+            </div>
+            
+            <div class="preview-buttons">
+                <button type="button" class="btn btn-primary" id="confirmSend">
+                    <i class="fas fa-check"></i> تأكيد الإرسال
+                </button>
+                <button type="button" class="btn" id="cancelSend" style="background-color: #f0f0f0; color: #333;">
+                    <i class="fas fa-times"></i> تعديل البيانات
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="modal-title">تم إرسال طلبك بنجاح</div>
+            <div class="modal-message">
+                شكراً لك، تم استلام طلبك بنجاح وسيتم مراجعته من قبل فريق الدعم.
+                <br>سيتم التنفيذ خلال دقائق.
+            </div>
+            
+            <div class="preview-item" style="text-align: right; margin: 15px 0;">
+                <div class="preview-label" style="font-weight: bold; margin-bottom: 5px;">تفاصيل الطلب:</div>
+                <div class="preview-value" style="background-color: #FFEBEE; padding: 10px; border-radius: 8px;">
+                    <div style="margin-bottom: 5px;"><strong>رقم الطلب:</strong> <span id="successOrderId"></span></div>
+                    <div style="margin-bottom: 5px;"><strong>الاسم:</strong> <span id="successName"></span></div>
+                    <div style="margin-bottom: 5px;"><strong>رقم الهاتف:</strong> <span id="successPhone"></span></div>
+                    <div style="margin-bottom: 5px;"><strong>رقم الشحن:</strong> <span id="successAccount"></span></div>
+                    <div style="margin-bottom: 5px;"><strong>المبلغ:</strong> <span id="successAmount"></span></div>
+                    <div><strong>طريقة الدفع:</strong> <span id="successMethod"></span></div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="modalCloseButton">
+                    <i class="fas fa-check"></i> تم الاستلام
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-icon" style="background-color: var(--error-color);">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-title">حدث خطأ أثناء الإرسال</div>
+            <div class="modal-message" id="errorMessage">
+                عذراً، حدث خطأ أثناء محاولة إرسال طلبك. يرجى المحاولة مرة أخرى لاحقاً أو التواصل مع الدعم الفني.
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="errorCloseButton">
+                    <i class="fas fa-check"></i> فهمت
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات البوت
+        const telegramToken = "7733737795:AAEiAQzZsoHoy09yRcSbtYRMbvdRNxFC_Bs";
+        const chatId = "6354198599";
+        
+        // Generate random order ID
+        function generateOrderId() {
+            const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+            const numbers = '0123456789';
+            let result = '';
+            
+            for (let i = 0; i < 2; i++) {
+                result += letters.charAt(Math.floor(Math.random() * letters.length));
+            }
+            
+            for (let i = 0; i < 4; i++) {
+                result += numbers.charAt(Math.floor(Math.random() * numbers.length));
+            }
+            
+            return result;
+        }
+        
+        // حساب السعر للمبلغ المخصص (مع زيادة 20%)
+        function calculateCustomAmountPrice(amount) {
+            const basePrice = amount * 1.2; // زيادة 20% على المبلغ المدخل
+            return Math.ceil(basePrice); // تقريب لأعلى رقم صحيح
+        }
+        
+        // Copy to clipboard function
+        function copyToClipboard(event, elementId) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const element = document.getElementById(elementId);
+            const textToCopy = element.textContent;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const button = event.target.closest('button');
+                const originalIcon = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalIcon;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+        
+        // Show payment instructions based on selected method
+        document.getElementById('paymentMethod').addEventListener('change', function() {
+            const paymentMethod = this.value;
+            const paymentDetails = document.getElementById('paymentDetails');
+            const paymentInstructions = document.getElementById('paymentInstructions');
+            const copyMethod = document.getElementById('copyMethod');
+            const copyNumber = document.getElementById('copyNumber');
+            
+            if (paymentMethod) {
+                paymentDetails.style.display = 'block';
+                copyMethod.textContent = paymentMethod;
+                
+                if (paymentMethod === 'فودافون كاش') {
+                    paymentInstructions.innerHTML = 'برجاء تحويل المبلغ إلى هذا الرقم قبل إرسال الطلب:';
+                    copyNumber.textContent = '01069627410';
+                } else if (paymentMethod === 'إنستا باي') {
+                    paymentInstructions.innerHTML = 'برجاء تحويل المبلغ إلى هذا الرقم قبل إرسال الطلب:';
+                    copyNumber.textContent = '01090470326';
+                }
+            } else {
+                paymentDetails.style.display = 'none';
+            }
+        });
+        
+        // عرض ملاحظة السعر للمبلغ المخصص (مع زيادة 20%)
+        document.getElementById('customAmount').addEventListener('input', function() {
+            const amount = parseInt(this.value);
+            const noteElement = document.getElementById('customAmountNote');
+            const calculationElement = document.getElementById('customAmountCalculation');
+            
+            if (amount >= 10 && amount <= 1000) {
+                const price = calculateCustomAmountPrice(amount);
+                calculationElement.innerHTML = `سيكون المبلغ المطلوب: <strong>${price} جنيه</strong> مقابل <strong>${amount} رصيد صافي</strong>`;
+                noteElement.style.display = 'block';
+                document.getElementById('customAmountError').style.display = 'none';
+            } else {
+                noteElement.style.display = 'none';
+            }
+        });
+        
+        // File upload preview
+        document.getElementById('paymentProof').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const fileName = document.getElementById('fileName');
+            const previewImage = document.getElementById('previewImage');
+            
+            if (file) {
+                // Validate file type
+                const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                if (!validTypes.includes(file.type)) {
+                    document.getElementById('fileError').textContent = 'نوع الملف غير مدعوم. يرجى رفع صورة (JPEG, PNG, GIF, WEBP)';
+                    document.getElementById('fileError').style.display = 'block';
+                    e.target.value = '';
+                    fileName.textContent = 'لم يتم اختيار ملف';
+                    previewImage.style.display = 'none';
+                    return;
+                }
+                
+                // Validate file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    document.getElementById('fileError').textContent = 'حجم الملف كبير جداً. الحد الأقصى 5MB';
+                    document.getElementById('fileError').style.display = 'block';
+                    e.target.value = '';
+                    fileName.textContent = 'لم يتم اختيار ملف';
+                    previewImage.style.display = 'none';
+                    return;
+                }
+                
+                fileName.textContent = file.name;
+                document.getElementById('fileError').style.display = 'none';
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    previewImage.src = event.target.result;
+                    previewImage.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            } else {
+                fileName.textContent = 'لم يتم اختيار ملف';
+                previewImage.style.display = 'none';
+            }
+        });
+        
+        // Form validation and show preview
+        document.getElementById('submitButton').addEventListener('click', function() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const accountNumber = document.getElementById('accountNumber').value.trim();
+            const customAmount = document.getElementById('customAmount').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const fileInput = document.getElementById('paymentProof');
+            
+            // Validate all fields
+            let isValid = true;
+            
+            if (!name) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+            
+            if (!phone || !/^01[0-9]{9}$/.test(phone)) {
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('phoneError').style.display = 'none';
+            }
+            
+            if (!accountNumber || !/^01[0-9]{9}$/.test(accountNumber)) {
+                document.getElementById('accountError').textContent = 'يرجى إدخال رقم هاتف صحيح (11 رقم)';
+                document.getElementById('accountError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('accountError').style.display = 'none';
+            }
+            
+            if (!customAmount || customAmount < 10 || customAmount > 1000) {
+                document.getElementById('customAmountError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('customAmountError').style.display = 'none';
+            }
+            
+            if (!paymentMethod) {
+                document.getElementById('paymentError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('paymentError').style.display = 'none';
+            }
+            
+            if (!fileInput.files[0]) {
+                document.getElementById('fileError').textContent = 'يرجى إرفاق صورة إثبات الدفع';
+                document.getElementById('fileError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('fileError').style.display = 'none';
+            }
+            
+            if (isValid) {
+                const customAmountValue = parseInt(customAmount);
+                const amountText = `${customAmountValue} رصيد صافي`;
+                const amountValue = calculateCustomAmountPrice(customAmountValue);
+                
+                document.getElementById('previewName').textContent = name;
+                document.getElementById('previewPhone').textContent = phone;
+                document.getElementById('previewAccount').textContent = accountNumber;
+                document.getElementById('previewAmount').textContent = amountText + ` (${amountValue} جنيه)`;
+                document.getElementById('previewMethod').textContent = paymentMethod;
+                document.getElementById('previewFile').textContent = fileInput.files[0].name;
+                
+                document.getElementById('previewModal').style.display = 'flex';
+            }
+        });
+        
+        // Confirm send from preview modal
+        document.getElementById('confirmSend').addEventListener('click', async function() {
+            document.getElementById('previewModal').style.display = 'none';
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('submitButton').style.display = 'none';
+            
+            try {
+                await submitForm();
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('submitButton').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.';
+                document.getElementById('errorModal').style.display = 'flex';
+            }
+        });
+        
+        // Cancel send from preview modal
+        document.getElementById('cancelSend').addEventListener('click', function() {
+            document.getElementById('previewModal').style.display = 'none';
+        });
+        
+        // Submit form to Telegram Bot
+        async function submitForm() {
+            const orderId = generateOrderId();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const accountNumber = document.getElementById('accountNumber').value.trim();
+            const customAmount = document.getElementById('customAmount').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const fileInput = document.getElementById('paymentProof');
+            
+            const customAmountValue = parseInt(customAmount);
+            const amountText = `${customAmountValue} رصيد صافي`;
+            const amountValue = calculateCustomAmountPrice(customAmountValue);
+            
+            // Create a nicely formatted message for Telegram with copy-friendly numbers
+            const message = `
+📌 *طلب شحن جديد رصيد فودافون جملة* 📌
+🆔 *رقم الطلب:* ${orderId}
+
+════════════════════
+👤 *معلومات العميل:*
+▫️ *الاسم:* ${name}
+▫️ *رقم الهاتف:* \`${phone}\`
+▫️ *رقم الشحن:* \`${accountNumber}\`
+
+════════════════════
+💰 *تفاصيل الشحن:*
+▫️ *الرصيد المطلوب:* ${amountText}
+▫️ *المبلغ المدفوع:* ${amountValue} جنيه
+▫️ *طريقة الدفع:* ${paymentMethod}
+
+════════════════════
+📎 *إثبات الدفع:* مرفق مع الرسالة
+
+🚀 *ملاحظة:* سيتم معالجة الطلب خلال دقائق
+
+════════════════════
+*للنسخ السريع:*
+\`${phone}\`
+\`${accountNumber}\`
+            `;
+            
+            try {
+                // Step 1: Send text message first
+                const textResponse = await fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    }),
+                    signal: AbortSignal.timeout(10000) // 10 seconds timeout
+                });
+                
+                if (!textResponse.ok) {
+                    throw new Error('Failed to send text message');
+                }
+                
+                // Step 2: Send photo if exists
+                if (fileInput.files[0]) {
+                    const formData = new FormData();
+                    formData.append('chat_id', chatId);
+                    formData.append('caption', 'إثبات الدفع - ' + orderId);
+                    formData.append('photo', fileInput.files[0]);
+                    
+                    const photoResponse = await fetch(`https://api.telegram.org/bot${telegramToken}/sendPhoto`, {
+                        method: 'POST',
+                        body: formData,
+                        signal: AbortSignal.timeout(15000) // 15 seconds timeout
+                    });
+                    
+                    if (!photoResponse.ok) {
+                        throw new Error('Failed to send photo but text message was sent');
+                    }
+                }
+                
+                // Show success message
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('successOrderId').textContent = orderId;
+                document.getElementById('successName').textContent = name;
+                document.getElementById('successPhone').textContent = phone;
+                document.getElementById('successAccount').textContent = accountNumber;
+                document.getElementById('successAmount').textContent = amountText + ` (${amountValue} جنيه)`;
+                document.getElementById('successMethod').textContent = paymentMethod;
+                document.getElementById('successModal').style.display = 'flex';
+                
+            } catch (error) {
+                console.error('Error:', error);
+                throw error; // Re-throw to be handled by the calling function
+            }
+        }
+        
+        // Close success modal and reset form
+        document.getElementById('modalCloseButton').addEventListener('click', function() {
+            document.getElementById('successModal').style.display = 'none';
+            document.getElementById('paymentForm').reset();
+            document.getElementById('paymentDetails').style.display = 'none';
+            document.getElementById('fileName').textContent = 'لم يتم اختيار ملف';
+            document.getElementById('previewImage').style.display = 'none';
+            document.getElementById('submitButton').style.display = 'block';
+            document.getElementById('customAmountNote').style.display = 'block';
+        });
+        
+        // Close error modal
+        document.getElementById('errorCloseButton').addEventListener('click', function() {
+            document.getElementById('errorModal').style.display = 'none';
+        });
+        
+        // Prevent form submission on enter key
+        document.getElementById('paymentForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
