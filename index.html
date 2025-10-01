@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #e60000;
-            --secondary-color: #ff3333;
-            --accent-color: #ff6666;
+            --primary-color: #FF6B00;
+            --secondary-color: #FF8C00;
+            --accent-color: #FFA726;
             --dark-color: #333;
             --light-color: #f9f9f9;
             --success-color: #4CAF50;
@@ -95,11 +95,11 @@
             border-color: var(--primary-color);
             outline: none;
             background-color: white;
-            box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.1);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
         }
         
         .payment-details {
-            background-color: #FFEBEE;
+            background-color: #FFF3E0;
             padding: 15px;
             border-radius: var(--border-radius);
             margin: 15px 0;
@@ -184,13 +184,13 @@
         .btn-primary {
             background-color: var(--primary-color);
             color: white;
-            box-shadow: 0 4px 12px rgba(230, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
         }
         
         .btn-primary:hover {
-            background-color: #cc0000;
+            background-color: #E65100;
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(230, 0, 0, 0.4);
+            box-shadow: 0 6px 16px rgba(255, 107, 0, 0.4);
         }
         
         .btn-primary:active {
@@ -268,7 +268,7 @@
             color: var(--primary-color);
             margin: 20px 0;
             padding: 10px;
-            background-color: #FFEBEE;
+            background-color: #FFF3E0;
             border-radius: var(--border-radius);
         }
         
@@ -325,7 +325,7 @@
         }
         
         .copy-btn:hover {
-            background-color: #cc0000;
+            background-color: #E65100;
         }
         
         .copy-btn i {
@@ -453,7 +453,7 @@
                 <div class="icon">
                     <i class="fas fa-credit-card"></i>
                 </div>
-                <h1>شحن رصيد فودافون جملة</h1>
+                <h1>شحن رصيد فودافون</h1>
             </div>
             
             <div class="card-body">
@@ -594,7 +594,7 @@
             
             <div class="preview-item" style="text-align: right; margin: 15px 0;">
                 <div class="preview-label" style="font-weight: bold; margin-bottom: 5px;">تفاصيل الطلب:</div>
-                <div class="preview-value" style="background-color: #FFEBEE; padding: 10px; border-radius: 8px;">
+                <div class="preview-value" style="background-color: #FFF3E0; padding: 10px; border-radius: 8px;">
                     <div style="margin-bottom: 5px;"><strong>رقم الطلب:</strong> <span id="successOrderId"></span></div>
                     <div style="margin-bottom: 5px;"><strong>الاسم:</strong> <span id="successName"></span></div>
                     <div style="margin-bottom: 5px;"><strong>رقم الهاتف:</strong> <span id="successPhone"></span></div>
@@ -652,9 +652,9 @@
             return result;
         }
         
-        // حساب السعر للمبلغ المخصص (مع زيادة 20%)
+        // حساب السعر للمبلغ المخصص (مع زيادة 50%)
         function calculateCustomAmountPrice(amount) {
-            const basePrice = amount * 1.2; // زيادة 20% على المبلغ المدخل
+            const basePrice = amount * 1.45; // زيادة 50% على المبلغ المدخل
             return Math.ceil(basePrice); // تقريب لأعلى رقم صحيح
         }
         
@@ -703,7 +703,7 @@
             }
         });
         
-        // عرض ملاحظة السعر للمبلغ المخصص (مع زيادة 20%)
+        // عرض ملاحظة السعر للمبلغ المخصص (مع زيادة 50%)
         document.getElementById('customAmount').addEventListener('input', function() {
             const amount = parseInt(this.value);
             const noteElement = document.getElementById('customAmountNote');
@@ -872,7 +872,7 @@
             
             // Create a nicely formatted message for Telegram with copy-friendly numbers
             const message = `
-📌 *طلب شحن جديد رصيد فودافون جملة* 📌
+📌 *طلب شحن جديد رصيد فودافون عادي* 📌
 🆔 *رقم الطلب:* ${orderId}
 
 ════════════════════
@@ -975,4 +975,4 @@
         });
     </script>
 </body>
-</html>
+    </html>
